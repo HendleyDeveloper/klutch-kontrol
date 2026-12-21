@@ -1,400 +1,283 @@
-/* -----Fonts*/
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+/* Klutch Kontrol - refreshed stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap');
 
-h1, h2, h3 {
-    font-family: "Work Sans", sans-serif;
-    font-weight: bold;
+:root {
+    --navy: #3d5a80;
+    --navy-deep: #1b2a41;
+    --red: #e5383b;
+    --red-btn: #cf2e31;
+    --page: #f3f5f8;
+    --card: #ffffff;
+    --line: #d9dfe7;
+    --text: #2b3645;
 }
 
-p, li {
-    font-family: "Roboto Condensed", sans-serif;
+/* Base */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+    padding-top: 120px;
+    background-color: var(--page);
+    color: var(--text);
+    font-family: "Barlow", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
 }
 
-section {
-    padding-top: 20px;
-    padding-bottom: 20px;
+h1, h2, h3, h4, h5 {
+    font-family: "Barlow Semi Condensed", sans-serif;
+    font-weight: 700;
+    color: var(--navy-deep);
+    line-height: 1.2;
 }
 
-.pricing-value {
-    font-weight: bold;
-    font-size: 42px;
+p, li { font-family: "Barlow", sans-serif; max-width: 70ch; }
+.text-center p, .google-reviews { margin-left: auto; margin-right: auto; }
+section { padding-top: 20px; padding-bottom: 20px; }
+
+a:focus-visible, button:focus-visible, .form-control:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
 }
-
-#welcome {
-    font-size: 48px;
-    font-weight: bold;
-}
-
-.navbar a {
-    color: #3d5a80;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-.navbar a:hover {
-    color: #e5383b;
-}
-
-/* Color scheme */
-
-.navbar {
-    background-color: white;
-}
-
-.box-fill {
-    background-color: #3d5a80;
-    color: white;
-}
-
-i {
-    font-size: 25px;
-    color: gold;
-    padding-bottom: 15px;
-}
-
-.carousel-item {
-    background-color: lightgray;
-    margin-bottom: 50px;
-}
-
-.kk-footer {
-    background-color: #3d5a80;
-}
-
-.kk-footer i {
-    color: white;
-}
-
-.kk-footer p {
-    color: white;
-}
-
-.kk-footer h4 {
-    font-weight: normal;
-    font-family: "Roboto Condensed", sans-serif;
-    font-size: 16px;
-    color: white;
-}
-
-.kk-footer a {
-    color: white;
-    text-decoration: none;
-}
-
-.kk-footer a:hover {
-    color: #e5383b;
-}
-
-.header-background {
-    background-color: #3d5a80;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    margin-bottom: 0;
-    color: white;
-    font-weight: bold;
-}
-
-.section-format-1 {
-    background-color: #cccccc;
-    margin-bottom: 0;
-}
-
-.section-format-2 {
-    background-color: #f2f2f2;
-    margin-bottom: 0;
-}
-
-.form-control {
-    background-color: #f2f2f2 !important;
-}
-
-.form-control:focus {
-    background-color: white !important;
-}
-
-.bronze {
-    background: linear-gradient(
-    45deg,
-    #8C6239 5%,
-    #D9A066 10%,
-    #B97A56 30%,
-    #E3B778 50%,
-    #B97A56 70%,
-    #D9A066 80%,
-    #8C6239 95%
-  );
-}
-
-.silver {
-    background: linear-gradient(
-    45deg,
-    #999999 5%,
-    #FFFFFF 10%,
-    #CCCCCC 30%,
-    #DDDDDD 50%,
-    #CCCCCC 70%,
-    #FFFFFF 80%,
-    #999999 95%
-  );
-}
-
-.gold {
-    background: linear-gradient(
-    45deg,
-    #B8860B 5%,
-    #FFD700 10%,
-    #DAA520 30%,
-    #FFDF00 50%,
-    #DAA520 70%,
-    #FFD700 80%,
-    #B8860B 95%
-  );
-}
-
-.platinum {
-    background: linear-gradient(
-        45deg,
-        #E5E4E2 5%,
-        #FFFFFF 10%,
-        #DCDCDC 30%,
-        #F5F5F5 50%,
-        #DCDCDC 70%,
-        #FFFFFF 80%,
-        #E5E4E2 95%
-      ); 
-}
-
-.outer-wrapper {
-    background-color: white;
-}
-
-/* Color scheme end */
 
 /* Navigation */
+.navbar { background-color: #fff; padding-top: 14px; padding-bottom: 10px; }
+.navbar.fixed-top {
+    z-index: 1030;
+    box-shadow: 0 1px 0 var(--line);
+}
+.navbar a {
+    color: var(--navy);
+    font-family: "Barlow Semi Condensed", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+.navbar .nav-link { border-bottom: 3px solid transparent; }
+.navbar .nav-link:hover, .navbar .nav-link.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+}
+#main-logo { width: 240px; height: 73.5px; }
 
+/* Buttons */
 .kk-button {
-    border-radius: 15px;
+    border-radius: 6px;
     margin-right: 10px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    margin-bottom: 5px;
-    padding-right: 15px;
-    padding-left: 15px;
-    background-color: white;
-    border: 2px, #3d5a80, solid;
-    color: #3d5a80;
-    font-weight: bold;
+    margin-bottom: 8px;
+    padding: 12px 22px;
+    background-color: var(--navy);
+    border: 2px solid var(--navy);
+    color: #fff;
+    font-family: "Barlow Semi Condensed", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: background-color .15s, border-color .15s;
 }
-
 .kk-button:hover {
-    border: 2px, #e5383b, solid;
-    background-color: #e5383b;
-    color: white;
+    background-color: var(--red-btn);
+    border-color: var(--red-btn);
+    color: #fff;
 }
-
-#main-logo {
-    width: 240px;
-    height: 73.5px;
+.kk-button-secondary {
+    background-color: transparent;
+    color: #fff;
+    border-color: #fff;
 }
+.kk-button-secondary:hover { background-color: #fff; border-color: #fff; color: var(--navy-deep); }
 
-/* Navigation End */
+/* Section headings: a road centre-line replaces the navy bars */
+.header-background {
+    background: none;
+    color: var(--navy-deep);
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1.25rem;
+    padding: 0 1rem;
+}
+.row > .header-background { padding-left: 1.75rem; padding-right: 1rem; }
+.header-background::after {
+    content: "";
+    display: block;
+    width: 130px;
+    height: 5px;
+    margin-top: 10px;
+    background: repeating-linear-gradient(90deg, var(--red) 0 22px, transparent 22px 34px);
+}
+.outline-text { text-shadow: none; }
 
-/* intro content */
-
+/* Hero */
 .car-intro {
     position: relative;
-    padding-top: 10px;
-    padding-bottom: 50px;
+    isolation: isolate;
     width: 100%;
-    height: 500px;
-    margin-bottom: 20px;
-    margin-left: 0;
-    margin-right: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border: #3d5a80, 5px, solid;
+    max-width: none;
+    height: 540px;
+    margin: 0 0 24px;
+    padding: 20px 15px 40px;
+    border: 0;
 }
-
 .car-intro::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: url('../img/intro-background.jpg') no-repeat center center;
-    background-size: cover;
+    inset: 0;
+    background: url('../img/intro-background.jpg') no-repeat center center / cover;
+    z-index: -2;
+}
+.car-intro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(27,42,65,.72) 0%, rgba(27,42,65,.88) 100%);
     z-index: -1;
-    opacity: 0.8;
 }
-
-.car-intro p {
-    color: white;
+#welcome {
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    max-width: 18ch;
+    margin: 0 auto 1rem;
 }
-
-.car-intro h1 {
-    color: white;
+.car-intro h4 {
+    color: #e8edf3;
+    font-family: "Barlow", sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    max-width: 52ch;
+    margin: 0 auto 1.5rem;
 }
+.hero-badge {
+    color: #fff;
+    font-weight: 600;
+    margin: 0 auto 1.25rem;
+}
+.hero-badge i { color: gold; font-size: 1rem; }
+.car-intro .kk-button:not(.kk-button-secondary) { background-color: var(--red-btn); border-color: var(--red-btn); }
+.car-intro .kk-button:not(.kk-button-secondary):hover { background-color: #fff; border-color: #fff; color: var(--navy-deep); }
 
-.outline-text {
-    color: white;
-    text-shadow: -1px -1px 0 #1b2a41, 
-                 1px -1px 0 #1b2a41, 
-                 -1px 1px 0 #1b2a41, 
-                 1px 1px 0 #1b2a41;
-  }
-
-/* intro content end */
-
-/* Sections */
-
+/* General info band */
 .box-fill {
-    margin-right: 20px;
-    margin-left: 20px;
+    background-color: var(--navy);
+    color: #fff;
+    border-radius: 8px;
 }
+.container.box-fill { width: calc(100% - 32px); margin-left: auto; margin-right: auto; }
+.box-fill h2, .box-fill h4 { color: #fff; }
+.box-fill hr { opacity: .35; }
+.appointment-row { padding: 24px 10px; }
+.phone-container { display: flex; align-items: center; gap: 10px; }
+.phone-number { font-size: 2rem; font-weight: 600; text-decoration: none; color: #fff; }
+.phone-container i { color: #fff; font-size: 1.6rem; padding: 0; }
+.phone-number:hover, .phone-number:hover i { color: #ffd0d1; }
 
-.appointment-row {
-    padding-left: 10px;
-    padding-right: 10px;
-    padding-top: 20px;
-    padding-bottom: 20px;
+/* Content blocks (previously grey bands) */
+.section-format-1, .section-format-2 {
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    margin-bottom: 0;
 }
-
-.training-row {
-    margin-bottom: 20px;
+.section-format-2 { background-color: #fafbfc; }
+.manual-pp { padding: 1rem .5rem; border-radius: 8px 8px 0 0; }
+.training-row { margin-bottom: 20px; padding: 1rem .5rem; border-top: 0; border-radius: 0 0 8px 8px; }
+#about .section-format-1, #about .section-format-2 { padding-left: 1.5rem; padding-right: 1.5rem; }
+#about .section-format-1 { padding-top: 1rem; border-bottom: 0; border-radius: 8px 8px 0 0; }
+#about .section-format-2 { border-top: 0; border-radius: 0 0 8px 8px; }
+#about .section-format-2:not(.kk-reasons) { border-radius: 0; }
+#about h3.section-format-1, #about h4.section-format-1 {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+    border-radius: 0;
+    margin: 0;
 }
+#about h4.section-format-1 { font-family: "Barlow", sans-serif; font-weight: 500; }
+#about .row > h3:first-of-type { border-radius: 8px 8px 0 0; }
 
-.review-carousel p {
-    font-size: 14px;
-    padding-left: 20px;
-    padding-right: 20px;
-}
+/* Reviews widget container */
+.reviews-box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+.google-reviews { text-align: center; font-size: 1.35rem; max-width: none; }
 
-.phone-container {
+/* Icons */
+.icon-container { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; }
+.icon-container h2 { margin: 0; font-size: 1.5rem; }
+.icon-container i, .kk-icons-list li i {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    padding: 0;
     display: flex;
-    align-items: center; /* Vertically aligns items */
-    gap: 10px; /* Adds spacing between the icon and the text */
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--navy);
+    color: #fff;
+    font-size: 1.3rem;
+}
+.kk-icons-list { list-style-type: none; padding-left: 0; }
+.kk-icons-list li { display: flex; align-items: center; margin-bottom: 12px; max-width: none; }
+
+/* Pricing */
+#pricing [class*="section-format"] { background: var(--card); border: 1px solid var(--line); border-top: 10px solid var(--navy); position: relative; }
+#pricing .bronze   { border-top-color: #a8683f; background: linear-gradient(180deg, #ebc7a3, #f8e8d7); }
+#pricing .silver   { border-top-color: #8d97a3; background: linear-gradient(180deg, #d5dae0, #eef0f3); }
+#pricing .gold     { border-top-color: #d4a017; background: linear-gradient(180deg, #f8dc7a, #fdf1c4); }
+#pricing .platinum { border-top-color: #5f7387; background: linear-gradient(180deg, #cdd8e4, #e9eef4); }
+#pricing .featured { outline: 3px solid var(--navy); outline-offset: -3px; }
+.pricing-value { font-size: 2.6rem; font-weight: 800; color: var(--navy-deep); }
+.best-value {
+    position: absolute;
+    top: -6px;
+    right: 14px;
+    padding: 4px 12px;
+    background: var(--navy);
+    color: #fff;
+    font-family: "Barlow Semi Condensed", sans-serif;
+    font-weight: 700;
+    font-size: .95rem;
+    border-radius: 0 0 6px 6px;
 }
 
-.phone-container i {
-    color: white;
-    font-size: 1.6rem; /* Adjust the icon size if necessary */
+/* Contact form */
+.form-control { background-color: #f3f5f8 !important; border-color: var(--line); }
+.form-control:focus { background-color: #fff !important; border-color: var(--navy); box-shadow: 0 0 0 .2rem rgba(61,90,128,.2); }
+#contactus .section-format-1, #contactus .section-format-2 { padding: 1rem 1.5rem; }
+
+/* Footer */
+.outer-wrapper { background-color: var(--navy); margin-top: 3rem; }
+.kk-footer { background-color: var(--navy); }
+.kk-footer i, .kk-footer p, .kk-footer h4, .kk-footer a { color: #fff; }
+.kk-footer h4 { font-family: "Barlow", sans-serif; font-weight: 500; font-size: 1rem; }
+.kk-footer a { text-decoration: none; }
+.kk-footer a:hover, .social-icons a:hover i { color: #ffd0d1; }
+.kk-footer .box-fill { background: none; margin: 0; }
+.social-icons i { font-size: 1.6rem; padding: 0 4px; }
+.copyright { font-size: .9rem; padding: 0; }
+
+/* Mobile call / book bar */
+.mobile-cta { display: none; }
+@media (max-width: 991.98px) {
+    body { padding-bottom: 72px; }
+    .mobile-cta {
+        display: flex;
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 1040;
+        background: var(--navy);
+        border: 0;
+    }
+    .mobile-cta a {
+        flex: 1;
+        padding: 16px 8px;
+        text-align: center;
+        font-family: "Barlow Semi Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 1.15rem;
+        text-decoration: none;
+        color: #fff;
+    }
+    .mobile-cta a + a { background: var(--red-btn); color: #fff; }
 }
 
-.phone-container p {
-    font-size: 36px;
-}
-
-.phone-number {
-    font-size: 36px;
-}
-
-.phone-number {
-    text-decoration: none;
-    color: white;
-}
-
-.phone-number:hover,
-.phone-number:hover i {
-    color: #e5383b;
-}
-
-.icon-container {
-    display: flex;
-    align-items: center; /* Vertically aligns items */
-    gap: 10px; /* Adds spacing between the icon and the text */
-    padding-bottom: 10px;
-}
-
-/* Style for the icons inside .icon-container */
-.icon-container i {
-    margin-right: 10px; /* Adds space between the icon and text */
-    color: white; /* Icon color */
-    background-color: #3d5a80; /* Background color for the circle */
-    padding: 10px; /* Adds padding to make the circle bigger */
-    border-radius: 50%; /* Makes the icon's background circular */
-    width: 50px; /* Set the width of the circle */
-    height: 50px; /* Set the height of the circle */
-    display: flex; /* Ensures the icon is centered inside the circle */
-    justify-content: center; /* Centers the icon horizontally */
-    align-items: center; /* Centers the icon vertically */
-}
-
-.google-reviews {
-    text-align: center;
-    font-size: 22px;
-}
-
-.copyright {
-    font-size: 14px;
-}
-
-.social-icons i:hover {
-    color: #e5383b;
-}
-
-/* Remove the default bullet points */
-.kk-icons-list {
-    list-style-type: none; /* Removes default bullets */
-}
-
-/* Add custom styles for list items and icons */
-.kk-icons-list li {
-    margin-bottom: 10px; /* Adds spacing between list items */
-    display: flex;
-    align-items: center; /* Aligns icons and text vertically */
-}
-
-/* Style for the icons */
-.kk-icons-list li i {
-    margin-right: 10px; /* Adds space between the icon and text */
-    color: white; /* Icon color */
-    background-color: #3d5a80; /* Background color for the circle */
-    padding: 10px; /* Adds padding to make the circle bigger */
-    border-radius: 50%; /* Makes the icon's background circular */
-    width: 50px; /* Set the width of the circle */
-    height: 50px; /* Set the height of the circle */
-    display: flex; /* Ensures the icon is centered inside the circle */
-    justify-content: center; /* Centers the icon horizontally */
-    align-items: center; /* Centers the icon vertically */
-}
-
-/* Sections end */
-
-/* Ensuring the navbar stays fixed at the top */
-.navbar.fixed-top {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1030; /* Keeps the navbar above other elements */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional: adds a small shadow effect */
-}
-
-/* Global CSS */
-
-/* Ensure body content doesn't get hidden behind the navbar */
-body {
-    padding-top: 120px; /* Adjust this value based on the height of your navbar */
-}
-
-html {
-    scroll-behavior: smooth;
-  }
-
-/* End global CCS */
-
-/* Privacy & T&C's CSS */
-
-.privacy-terms h1, .privacy-terms h2, .privacy-terms h3 {
-    color: #3d5a80;
-    opacity: 0.9;
-}
-
-.privacy-terms a, .privacy-terms li, .privacy-terms p {
-    color: #999999;
-}
-
-/* End Privacy & T&C's CSS */
+/* Privacy & T&C's */
+.privacy-terms h1, .privacy-terms h2, .privacy-terms h3 { color: var(--navy); }
+.privacy-terms a, .privacy-terms li, .privacy-terms p { color: #5d6672; }

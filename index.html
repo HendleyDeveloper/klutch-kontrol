@@ -6,11 +6,12 @@
   <!-- SEO -->
   <meta name="description" content="Klutch Kontrol School of Motoring offers professional driving lessons in modern manual and automatic cars. Book a lesson today!">
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="./css/site.css">
+  
   <!-- Custom CSS end -->
   <!-- Bootstrap intialisation -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./css/site.css">
   <!-- Bootstrap initilaisation end -->
   <!-- FontAwesome -->
   <script src="https://kit.fontawesome.com/5457c89002.js" crossorigin="anonymous"></script>
@@ -19,7 +20,7 @@
   src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
   </script>
   <!-- Custom JS Script -->
-  <script src="./script/script.js"></script>
+  <script src="./script/script.js" defer></script>
   <!-- LocalBusiness Schema -->
   <script type="application/ld+json">
     {
@@ -75,7 +76,7 @@
         "Refresher driving lessons",
         "Mock driving tests"
       ],
-      "priceRange": "£65 - £68 per hour",
+      "priceRange": "£34 - £35 per hour",
       "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJMU0I6Q4XbkgRVLR22kykJWg",
       "sameAs": [
         "https://www.facebook.com/profile.php?id=100088949520778",
@@ -91,7 +92,7 @@
   <header id="home">
     <nav class="navbar navbar-expand-lg fixed-top">
       <div class="container">
-        <a class="navbar-brand" href="./index.html"><img src="./img/kk-logo.jpg" alt="Driving Lessons with Klutch Kontrol in POntypridd and Porth" id="main-logo"></a>
+        <a class="navbar-brand" href="./index.html"><img src="./img/kk-logo.jpg" alt="Driving Lessons with Klutch Kontrol in Pontypridd and Porth" id="main-logo"></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -129,9 +130,11 @@
       <section>
         <h1 id="welcome" class="outline-text">Welcome to Klutch Kontrol School of Motoring</h1>
         <h4 class="outline-text">Learn to drive safely and efficiently with the guidance of a fully qualified ADI instructor committed to helping you master the road with ease.</h4>
+        <p class="hero-badge"><i class="fa-solid fa-star"></i> 115+ five-star Google reviews</p>
         <span>
-          <button class="kk-button" onclick="scrollToSection('contactus')">Enquire Now</button>
+          
           <button class="kk-button" onclick="window.open('https://totaldrive.app/a/enquiry_form.php?16615255591984', '_blank')">Book a Lesson</button>
+          <button class="kk-button kk-button-secondary" onclick="scrollToSection('contactus')">Enquire Now</button>
         </span>
       </section>
     </div>
@@ -225,7 +228,7 @@
       <div class="commonninja_component pid-603b5872-243d-479a-9dcd-183a293de0e4"></div> -->
       <!-- Elfsight Google Reviews | Untitled Google Reviews -->
       <script src="https://elfsightcdn.com/platform.js" async></script>
-      <div class="elfsight-app-4ec90333-8016-4bf1-878a-43817a4f9e66" data-elfsight-app-lazy></div>
+      <div class="reviews-box"><div class="elfsight-app-4ec90333-8016-4bf1-878a-43817a4f9e66" data-elfsight-app-lazy></div></div>
       <!-- Sociablekit reviews 
       <div class="sk-ww-google-reviews" data-embed-id="25630612"></div><script src="https://widgets.sociablekit.com/google-reviews/widget.js" defer></script> -->
     </div>
@@ -420,5 +423,9 @@
     </div>
   </footer>
   <!-- End footer navbar -->  
+  <nav class="mobile-cta" aria-label="Quick contact">
+    <a href="tel:+447588630266">Call now</a>
+    <a href="https://totaldrive.app/a/enquiry_form.php?16615255591984" target="_blank" rel="noopener">Book a lesson</a>
+  </nav>
 </body>
 </html>
