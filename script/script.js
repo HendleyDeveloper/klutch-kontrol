@@ -71,3 +71,22 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       });
     }
   }
+
+
+// Show the mobile call / book bar once the hero image has scrolled out of view
+document.addEventListener("DOMContentLoaded", function () {
+  const hero = document.querySelector(".car-intro");
+  const bar = document.querySelector(".mobile-cta");
+  if (!hero || !bar) return;
+
+  if (!("IntersectionObserver" in window)) {
+    bar.classList.add("is-visible"); // very old browsers: always show
+    return;
+  }
+
+  // The negative top margin allows for the fixed navbar
+  new IntersectionObserver(function (entries) {
+    const entry = entries[0];
+    bar.classList.toggle("is-visible", !entry.isIntersecting && entry.boundingClientRect.top < 0);
+  }, { rootMargin: "-110px 0px 0px 0px" }).observe(hero);
+});

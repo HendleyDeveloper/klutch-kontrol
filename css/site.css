@@ -221,7 +221,6 @@ a:focus-visible, button:focus-visible, .form-control:focus-visible {
 #pricing .bronze   { border-top-color: #a8683f; background: linear-gradient(180deg, #ebc7a3, #f8e8d7); }
 #pricing .silver   { border-top-color: #8d97a3; background: linear-gradient(180deg, #d5dae0, #eef0f3); }
 #pricing .gold     { border-top-color: #d4a017; background: linear-gradient(180deg, #f8dc7a, #fdf1c4); }
-#pricing .platinum { border-top-color: #5f7387; background: linear-gradient(180deg, #cdd8e4, #e9eef4); }
 #pricing .featured { outline: 3px solid var(--navy); outline-offset: -3px; }
 .pricing-value { font-size: 2.6rem; font-weight: 800; color: var(--navy-deep); }
 .best-value {
@@ -281,3 +280,108 @@ a:focus-visible, button:focus-visible, .form-control:focus-visible {
 /* Privacy & T&C's */
 .privacy-terms h1, .privacy-terms h2, .privacy-terms h3 { color: var(--navy); }
 .privacy-terms a, .privacy-terms li, .privacy-terms p { color: #5d6672; }
+
+/* Hero award (3 Best Rated) */
+.car-intro { height: auto; min-height: 540px; }
+.hero-award {
+    display: inline-block;
+    width: clamp(130px, 16vw, 180px);
+    margin-bottom: 1rem;
+    padding: 8px;
+    background: #fff;
+    border-radius: 8px;
+}
+.hero-award img { display: block; width: 100%; height: auto; }
+
+/* WhatsApp button */
+.kk-button.kk-whatsapp,
+.car-intro .kk-button.kk-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #25D366;
+    border-color: #25D366;
+    color: #0b2a17;
+    text-decoration: none;
+}
+.kk-button.kk-whatsapp:hover,
+.car-intro .kk-button.kk-whatsapp:hover {
+    background-color: #1ebe5b;
+    border-color: #1ebe5b;
+    color: #0b2a17;
+}
+.kk-whatsapp i { font-size: 1.4rem; padding: 0; color: inherit; }
+
+/* Hero heading: award to the right of the title, no white plate */
+.hero-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.hero-heading #welcome { margin: 0; }
+.hero-award {
+    width: clamp(110px, 14vw, 170px);
+    margin: 0;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+}
+@media (min-width: 768px) {
+    .hero-heading { flex-direction: row; gap: 2.5rem; }
+}
+
+/* Matching rounded corners: pricing, contact and map */
+#pricing .header-background + div { border-radius: 8px 8px 0 0; }
+#pricing .row > div:last-child { border-radius: 0 0 8px 8px; }
+#contactus .row > .col-lg-6.section-format-1 { border-radius: 8px 8px 0 0; }
+#contactus .row > .col-lg-6.section-format-2 { border-radius: 0 0 8px 8px; }
+@media (min-width: 992px) {
+    #pricing .header-background + div { border-radius: 8px 0 0 8px; }
+    #pricing .row > div:last-child { border-radius: 0 8px 8px 0; }
+    #contactus .row > .col-lg-6.section-format-1 { border-radius: 8px 0 0 8px; }
+    #contactus .row > .col-lg-6.section-format-2 { border-radius: 0 8px 8px 0; }
+}
+#wheretofindus iframe { border-radius: 8px; }
+
+/* Contact: centre the QR column's content vertically */
+#contactus .row > .col-lg-6.section-format-2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Mobile bar: full-width WhatsApp row beneath Call / Book */
+@media (max-width: 991.98px) {
+    body { padding-bottom: 128px; }
+    .mobile-cta { flex-wrap: wrap; }
+    .mobile-cta .mobile-whatsapp {
+        flex: 1 1 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 8px;
+        background: #25D366;
+        color: #0b2a17;
+    }
+    .mobile-cta .mobile-whatsapp i { font-size: 1.4rem; padding: 0; color: inherit; }
+}
+
+/* Mobile bar: hidden until the hero has scrolled out of view */
+@media (max-width: 991.98px) {
+    .mobile-cta {
+        transform: translateY(100%);
+        visibility: hidden;
+        transition: transform .25s ease, visibility .25s;
+    }
+    .mobile-cta.is-visible {
+        transform: translateY(0);
+        visibility: visible;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mobile-cta { transition: none; }
+}
